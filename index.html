@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Engineering — Bogdan Dumitru</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--surface:#0d1120;--card:#111928;--border:#1a2a42;--border2:#1e3350;
+  --teal:#00cba8;--teal-bg:rgba(0,203,168,0.07);--teal-bd:rgba(0,203,168,0.18);
+  --purple:#9d8cf5;--purple-bg:rgba(157,140,245,0.07);--purple-bd:rgba(157,140,245,0.18);
+  --amber:#f5a623;--amber-bg:rgba(245,166,35,0.08);--amber-bd:rgba(245,166,35,0.2);
+  --red:#f47c7c;--red-bg:rgba(244,124,124,0.07);--red-bd:rgba(244,124,124,0.18);
+  --green:#3dca90;--green-bg:rgba(61,202,144,0.07);--green-bd:rgba(61,202,144,0.18);
+  --blue:#5ba3f5;--text:#dde4ef;--text2:#8394a8;--text3:#445566;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-size:14px;line-height:1.6}
+
+/* header */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:0 36px;min-height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;flex-wrap:wrap;gap:10px}
+.hdr-l{display:flex;align-items:center;gap:18px;padding:11px 0}
+.brand{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--teal);letter-spacing:-0.3px}
+.brand-sub{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin-top:1px}
+.hdiv{width:1px;height:28px;background:var(--border)}
+.author{font-size:12px;color:var(--text2)}
+.author b{color:var(--text)}
+.badge-live{display:flex;align-items:center;gap:7px;padding:5px 13px;border-radius:100px;background:var(--purple-bg);border:1px solid var(--purple-bd);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--purple);letter-spacing:.5px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--purple);animation:p 2.4s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* nav */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 36px;display:flex;gap:2px;overflow-x:auto;position:sticky;top:60px;z-index:40}
+.ntab{padding:12px 18px;font-size:12.5px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap;user-select:none}
+.ntab:hover{color:var(--text)}
+.ntab.on{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* layout */
+.main{padding:28px 36px;max-width:1320px;margin:0 auto}
+.tab{display:none;animation:fi .25s ease}
+.tab.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sh{margin-bottom:22px}
+.sh h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.sh p{font-size:13px;color:var(--text2);max-width:720px}
+.illus{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;color:var(--text3);margin-top:8px;text-transform:uppercase}
+
+/* grids */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.g21{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-bottom:14px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+.ct{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.ct-sm{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:12px}
+.csub{font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.6}
+
+/* metric cards */
+.mc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:.2s}
+.mc:hover{border-color:var(--border2)}
+.ml{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.mv{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:6px}
+.mv .u{font-size:18px;font-weight:700}
+.ms{font-size:11.5px;color:var(--text2)}
+.mbar{margin-top:12px;height:2.5px;background:var(--border);border-radius:2px;overflow:hidden}
+.mbar-f{height:100%;border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.stagev{margin-top:12px;display:flex;align-items:center;gap:6px}
+.stagev .d{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.stagev .d.on{background:var(--purple)}
+.stagev .lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);margin-left:5px;letter-spacing:.5px}
+
+/* progress */
+.prow{display:flex;flex-direction:column;gap:3.5px;margin-bottom:10px}
+.prow:last-child{margin-bottom:0}
+.pr-hd{display:flex;justify-content:space-between;font-size:12px}
+.pr-name{color:var(--text)}
+.pr-pct{font-family:'IBM Plex Mono',monospace;color:var(--text2)}
+.pt{height:3.5px;background:var(--border);border-radius:2px;overflow:hidden}
+.pf{height:100%;border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+
+/* badges */
+.bx{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10.5px;font-family:'IBM Plex Mono',monospace;font-weight:500;white-space:nowrap}
+.b-crit{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.b-high{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd)}
+.b-med{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd)}
+.b-low{background:rgba(99,120,150,.08);color:var(--text2);border:1px solid rgba(99,120,150,.15)}
+.b-teal{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal-bd)}
+
+/* pipeline */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fstep{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-size:12px;color:var(--text)}
+.farr{color:var(--teal);font-weight:700}
+.fmono{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:2px}
+
+/* simple feature rows */
+.frows{display:flex;flex-direction:column;gap:9px}
+.frow{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--text2);line-height:1.55}
+.frow::before{content:'→';color:var(--teal);font-size:11px;margin-top:1px;flex:0 0 auto}
+.frow>span,.frow{min-width:0}
+.frow>.ftext{flex:1 1 auto;min-width:0}
+
+/* bug class rows */
+.blist{display:flex;flex-direction:column;gap:8px}
+.bcard{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}
+.bhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px}
+.bt{font-size:13px;font-weight:600;color:var(--text)}
+.bd{font-size:12px;color:var(--text2);line-height:1.6}
+.bsrc{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--text3);margin-top:7px;letter-spacing:.3px}
+
+/* auto columns */
+.acol{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.acol::before{content:'';display:block;height:2px;border-radius:2px;margin:-22px -22px 16px;}
+.acol.now::before{background:var(--green)}
+.acol.partial::before{background:var(--amber)}
+.acol.human::before{background:var(--red)}
+.acol-tt{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;margin-bottom:3px}
+.acol.now .acol-tt{color:var(--green)}.acol.partial .acol-tt{color:var(--amber)}.acol.human .acol-tt{color:var(--red)}
+.acol-sub{font-size:11px;color:var(--text3);margin-bottom:16px;line-height:1.6;font-family:'IBM Plex Mono',monospace;letter-spacing:.3px}
+.arow{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--text2);line-height:1.55;padding:8px 0;border-top:1px solid var(--border)}
+.arow b{color:var(--text)}
+.aic{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:1px}
+.ic-g{background:var(--green-bg);color:var(--green)}.ic-a{background:var(--amber-bg);color:var(--amber)}.ic-r{background:var(--red-bg);color:var(--red)}
+
+/* architecture row */
+.arch-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.an{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px 15px;text-align:center;min-width:120px}
+.an.ht{border-color:var(--teal-bd);background:var(--teal-bg)}
+.an.hpurp{border-color:var(--purple-bd);background:var(--purple-bg)}
+.an-lbl{font-size:9px;font-family:'IBM Plex Mono',monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);margin-bottom:2px}
+.an-name{font-size:12px;font-weight:600;color:var(--text)}
+.aarr{color:var(--text3);font-size:16px}
+
+/* timeline */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:'';position:absolute;left:9px;top:14px;bottom:8px;width:1.5px;background:var(--border)}
+.tli{position:relative;margin-bottom:26px}
+.tli:last-child{margin-bottom:0}
+.tldot{position:absolute;left:-24px;top:6px;width:11px;height:11px;border-radius:50%;border:2px solid var(--bg)}
+.tl-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:5px}
+.tl-tt{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px}
+.tl-d{font-size:12.5px;color:var(--text2);line-height:1.6}
+
+/* evidence */
+.ev-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;position:relative;overflow:hidden}
+.ev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.ev-card.built::before{background:var(--teal)}
+.ev-card.exp::before{background:var(--blue)}
+.ev-card.limit::before{background:var(--amber)}
+.ev-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.ev-card.built .ev-tag{color:var(--teal)}.ev-card.exp .ev-tag{color:var(--blue)}.ev-card.limit .ev-tag{color:var(--amber)}
+.ev-tt{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:9px}
+.ev-desc{font-size:12.5px;color:var(--text2);line-height:1.7;margin-bottom:13px}
+.etags{display:flex;flex-wrap:wrap;gap:5px}
+.etag{padding:2px 7px;background:var(--surface);border:1px solid var(--border);border-radius:4px;font-size:10.5px;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+.evsub{font-size:12px;color:var(--text2);line-height:1.65;margin:7px 0}
+.evsub b{color:var(--text)}
+
+/* callout / note */
+.callout{background:var(--surface);border-left:2px solid var(--teal);border-radius:0 8px 8px 0;padding:13px 16px;font-size:12.5px;color:var(--text2);line-height:1.7}
+.callout b{color:var(--text)}
+
+/* matrix */
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+th,td{text-align:left;padding:9px 9px;border-bottom:1px solid var(--border)}
+th{color:var(--text3);font-weight:500;font-size:10px;letter-spacing:.6px;text-transform:uppercase;font-family:'IBM Plex Mono',monospace}
+td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
+.jx{font-weight:600;color:var(--text)}
+
+.foot{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);text-align:center;padding:28px 20px 18px;line-height:1.8}
+
+@media(max-width:880px){
+  .g4,.g3{grid-template-columns:1fr 1fr}
+  .g2,.g21{grid-template-columns:1fr}
+  .main{padding:20px}
+  .hdr,.nav{padding:0 20px}
+  .nav{top:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <div>
+      <div class="brand">QA Engineering</div>
+      <div class="brand-sub">Quality &amp; Test Automation</div>
+    </div>
+    <div class="hdiv"></div>
+    <div class="author">Bogdan Dumitru &nbsp;·&nbsp; <b>How I run QA</b></div>
+  </div>
+  <div class="badge-live"><div class="pulse"></div>ILLUSTRATIVE — TARGET STATE</div>
+</header>
+
+<nav class="nav">
+  <div class="ntab on" onclick="go('health',this)">QA Health</div>
+  <div class="ntab" onclick="go('ops',this)">Day-to-Day Ops</div>
+  <div class="ntab" onclick="go('auto',this)">Automation Strategy</div>
+  <div class="ntab" onclick="go('autonomy',this)">Autonomy Map</div>
+  <div class="ntab" onclick="go('jx',this)">Jurisdiction</div>
+  <div class="ntab" onclick="go('practice',this)">Already Built</div>
+  <div class="ntab" onclick="go('roadmap',this)">Roadmap</div>
+</nav>
+
+<main class="main">
+
+<!-- ══ TAB 1: HEALTH ══ -->
+<div class="tab on" id="tab-health">
+  <div class="sh">
+    <h2>QA health at a glance</h2>
+    <p>The numbers I'd run a QA function against. These are illustrative targets, not measured data — the point is what I'd track and the direction I'd push each one. Read top to bottom they tell the whole plan: catch more before production, because more is automated and the automation is trusted; recover fast when something slips; and release more often as a result.</p>
+    <div class="illus">◆ Illustrative target state · not telemetry from a live system</div>
+  </div>
+
+  <div class="g4">
+    <div class="mc">
+      <div class="ml">Bug Escape Rate</div>
+      <div class="mv" style="color:var(--teal)"><span class="ctr" data-t="8">0</span><span class="u">%</span></div>
+      <div class="ms">→ target 4% · drive down</div>
+      <div class="mbar"><div class="mbar-f" style="background:var(--teal)" data-w="50"></div></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Automation Coverage</div>
+      <div class="mv" style="color:var(--purple)"><span class="ctr" data-t="40">0</span><span class="u">%</span></div>
+      <div class="ms">→ target 90% · grow</div>
+      <div class="mbar"><div class="mbar-f" style="background:var(--purple)" data-w="40"></div></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Flake Rate</div>
+      <div class="mv" style="color:var(--teal)"><span class="ctr" data-t="5">0</span><span class="u">%</span></div>
+      <div class="ms">→ target &lt;2% · keep low</div>
+      <div class="mbar"><div class="mbar-f" style="background:var(--teal)" data-w="40"></div></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Mean Time To Detect</div>
+      <div class="mv" style="color:var(--blue)">~<span class="ctr" data-t="6">0</span><span class="u">h</span></div>
+      <div class="ms">→ target &lt;30m · shorten</div>
+      <div class="mbar"><div class="mbar-f" style="background:var(--blue)" data-w="15"></div></div>
+    </div>
+  </div>
+  <div class="g4">
+    <div class="mc">
+      <div class="ml">Mean Time To Resolve</div>
+      <div class="mv" style="color:var(--blue)">~<span class="ctr" data-t="2">0</span><span class="u">d</span></div>
+      <div class="ms">→ target &lt;1d · shorten</div>
+      <div class="mbar"><div class="mbar-f" style="background:var(--blue)" data-w="45"></div></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Release Cadence</div>
+      <div class="mv" style="color:var(--amber);font-size:21px">Per sprint</div>
+      <div class="ms">→ target on-demand</div>
+      <div class="stagev"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="lbl">SPRINT → DAILY → ON-DEMAND</span></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Customer-Impact Signal</div>
+      <div class="mv" style="color:var(--amber);font-size:24px">Ad-hoc</div>
+      <div class="ms">→ target tracked</div>
+      <div class="stagev"><span class="d on"></span><span class="d"></span><span class="d"></span><span class="lbl">ADHOC → COLLECTED → TRACKED</span></div>
+    </div>
+    <div class="mc" style="background:linear-gradient(160deg,var(--teal-bg),var(--card));border-color:var(--teal-bd)">
+      <div class="ml" style="color:var(--teal)">First Move In Role</div>
+      <div style="font-family:'Syne';font-size:15px;font-weight:700;line-height:1.3;margin:6px 0 0">Set real baselines for every metric here</div>
+      <div class="ms" style="margin-top:8px">Then drive each toward target.</div>
+    </div>
+  </div>
+
+  <div class="g21">
+    <div class="card">
+      <div class="ct">What these numbers tell, together</div>
+      <div class="csub">The sequence is the strategy: each metric depends on the one before it.</div>
+      <div class="frows">
+        <div class="frow">Catch more before prod (<b style="color:var(--text)">escape rate</b>) — because more is automated (<b style="color:var(--text)">coverage</b>)…</div>
+        <div class="frow">…and the automation is trusted (<b style="color:var(--text)">flake rate</b>), so people don't bypass the gate.</div>
+        <div class="frow">When something slips, detect and recover fast (<b style="color:var(--text)">MTTD / MTTR</b>).</div>
+        <div class="frow">Which lets you release more often, with confidence (<b style="color:var(--text)">cadence</b>).</div>
+        <div class="frow">And user pain is captured, not guessed (<b style="color:var(--text)">customer-impact signal</b>).</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Why flake rate is a headline number</div>
+      <div class="csub">It's the one most dashboards leave off.</div>
+      <div class="callout">A flaky suite quietly kills trust in the gate. Once people stop trusting it, they bypass it — and you can't run continuous deploy on automation nobody believes. So I track flake as a top-line metric and <b>clear it as it comes up</b>, including a "run twice to rule out a transient" guard.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB 2: OPS ══ -->
+<div class="tab" id="tab-ops">
+  <div class="sh">
+    <h2>Day-to-day operations</h2>
+    <p>How a problem travels from "noticed" to "fixed", what I watch, and the bug patterns I hunt for across products.</p>
+  </div>
+
+  <div class="g21">
+    <div class="card">
+      <div class="ct">The issue pipeline</div>
+      <div class="csub">From signal to resolution — and where each tool sits.</div>
+      <div class="flow" style="margin-bottom:12px">
+        <div class="fstep"><span class="fmono">crashes</span>Crash reporting (e.g. Sentry)</div>
+        <span class="farr">+</span>
+        <div class="fstep"><span class="fmono">rage-clicks, drop-off</span>Product analytics (e.g. PostHog)</div>
+        <span class="farr">+</span>
+        <div class="fstep"><span class="fmono">support + reviews</span>Support tools (e.g. Intercom) / stores</div>
+      </div>
+      <div class="flow">
+        <span class="farr">↳</span>
+        <div class="fstep">Triage &amp; dedupe</div><span class="farr">→</span>
+        <div class="fstep"><span class="fmono">severity + owner</span>Issue tracking (e.g. Jira / Linear)</div><span class="farr">→</span>
+        <div class="fstep">Human or automation</div><span class="farr">→</span>
+        <div class="fstep">Fix + regression test</div>
+      </div>
+      <div class="csub" style="margin-top:14px;margin-bottom:0">Some triage is automatable — clustering, dedupe, severity hints. Deciding "real bug vs noise vs feature request" stays human. That distinction feeds the Autonomy Map.</div>
+    </div>
+    <div class="card">
+      <div class="ct">What I watch</div>
+      <div class="csub">Risk and regression posture.</div>
+      <div class="frows">
+        <div class="frow"><span class="ftext"><b style="color:var(--text)">Prioritise by risk</b> — money, auth, personal data and regulated flows get the deepest coverage; static content the least.</span></div>
+        <div class="frow"><span class="ftext"><b style="color:var(--text)">Guard regressions</b> — every fixed bug earns a test so it can't quietly return.</span></div>
+        <div class="frow"><span class="ftext"><b style="color:var(--text)">Track releases</b> — what changed, what was tested, what's monitored after deploy.</span></div>
+        <div class="frow"><span class="ftext"><b style="color:var(--text)">Production is the final validation environment</b> — real users hit edge cases no synthetic suite can perfectly predict.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">The bug classes I hunt</div>
+    <div class="csub">I triage by severity first, then by which signal should have caught it. Across products, most of what I find clusters into a few recurring patterns — and fixing the pattern beats fixing tickets one by one.</div>
+    <div class="blist">
+      <div class="bcard">
+        <div class="bhead"><span class="bt">Silent failures — no feedback to the user</span><span class="bx b-crit">OFTEN P0–P1</span></div>
+        <div class="bd">A search that returns nothing with no spinner or error, a dead button, a blank landing page. The app doesn't tell the user what happened, so they blame themselves and churn. Usually a missing empty/error/loading-state pattern, not isolated bugs.</div>
+        <div class="bsrc">SIGNAL: product analytics (dead-clicks, search→0), error tracking</div>
+      </div>
+      <div class="bcard">
+        <div class="bhead"><span class="bt">Stale state on a route</span><span class="bx b-high">P1 · ROUTING/STATE</span></div>
+        <div class="bd">A screen that hangs or shows wrong data until you navigate away and back — data hasn't settled before the view renders. Looks like separate bugs but usually traces to one architectural question about how loading and routing interact.</div>
+        <div class="bsrc">SIGNAL: error tracking, session replay</div>
+      </div>
+      <div class="bcard">
+        <div class="bhead"><span class="bt">Multi-tenant / context-switch state leakage</span><span class="bx b-high">P1 · STATE ISOLATION</span></div>
+        <div class="bd">Switching account, workspace or tenant mid-flow and seeing the wrong context or a "not found" error. Most testers never hit these because they don't deliberately switch context — I do, because that's where real users get burned.</div>
+        <div class="bsrc">SIGNAL: error tracking — hard to catch without deliberate context-switching</div>
+      </div>
+      <div class="bcard">
+        <div class="bhead"><span class="bt">Unvalidated free-text into downstream systems</span><span class="bx b-high">P1 · DATA INTEGRITY</span></div>
+        <div class="bd">Fields that accept anything and flow into other systems (records other users see, billing, exports). The gap is usually a missing shared validation layer, not one field — and the blast radius depends on where the text ends up.</div>
+        <div class="bsrc">SIGNAL: code review, contract tests</div>
+      </div>
+      <div class="bcard">
+        <div class="bhead"><span class="bt">Weak guards on irreversible actions</span><span class="bx b-med">P2 · SAFETY</span></div>
+        <div class="bd">Delete/confirm flows where the confirmation is so subtle a confused second tap completes the destructive action — the weak guard can cause the very mistake it's meant to prevent.</div>
+        <div class="bsrc">SIGNAL: UX review, confirm-and-undo patterns</div>
+      </div>
+      <div class="bcard">
+        <div class="bhead"><span class="bt">Rendering, overlap &amp; localization</span><span class="bx b-med">P2 · RENDERING</span></div>
+        <div class="bd">Overlapping labels/values, content over headers on scroll, untranslated strings, layout that breaks when text gets long (a real risk in non-English locales). Cheap to catch with visual-regression and an accessibility pass; easy to ship without them.</div>
+        <div class="bsrc">SIGNAL: visual-regression snapshots, accessibility audit</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">How I report them</div>
+    <div class="callout" style="border-left-color:var(--purple)">Severity and priority kept distinct — a medium bug on a screen everyone hits can outrank a severe one nobody reaches. Each finding mapped to the signal that should catch it next time, and clustered by root cause so engineering fixes the <b>pattern</b>, not the symptom.</div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Customer impact — watching what users actually hit</div>
+    <div class="csub" style="margin-bottom:0">Some of the worst bugs I've found were already sitting in app-store reviews for months — real users hitting them, unactioned, because nobody was systematically watching that signal. A triage pipeline (support tools, store reviews, error tracking, product analytics) closes that gap: it surfaces the pain users already report and chases the root cause, not the symptom. I treat production monitoring as a first-class part of QA, not an afterthought.</div>
+  </div>
+</div>
+
+<!-- ══ TAB 3: AUTOMATION ══ -->
+<div class="tab" id="tab-auto">
+  <div class="sh">
+    <h2>Automation strategy — getting to 90%</h2>
+    <p>Tiered, not one big suite. The right tests run at the right moment, so feedback's fast where it must be and thorough where it counts. "Run only what changed" sits at the PR stage — one part of the structure, not the whole thing.</p>
+  </div>
+
+  <div class="card">
+    <div class="ct">Tiered execution — fast → thorough</div>
+    <div class="csub">What runs, and when.</div>
+    <div class="g4">
+      <div class="acol now"><div class="acol-tt">Every Commit / PR</div><div class="acol-sub">seconds–minutes</div><div class="arow" style="border:0;padding-top:0">Unit + the changed area's tests + lint/typecheck. Run by what changed (UI→UI, API→API, DB→DB) via path-triggered CI. Start folder-based, get smarter over time.</div></div>
+      <div class="acol now"><div class="acol-tt">Merge To Main</div><div class="acol-sub">smoke pack</div><div class="arow" style="border:0;padding-top:0">A small, solid set of critical end-to-end journeys (e.g. log in → core workflow → checkout / key conversion). Must be fast and flake-free, or people ignore it.</div></div>
+      <div class="acol partial"><div class="acol-tt">Nightly / Pre-Release</div><div class="acol-sub">full regression</div><div class="arow" style="border:0;padding-top:0">The wide safety net, run when completeness matters more than speed.</div></div>
+      <div class="acol human"><div class="acol-tt">Post-Deploy</div><div class="acol-sub">shift-right</div><div class="arow" style="border:0;padding-top:0">Smoke tests against production + synthetic monitoring. Catch fast in prod what the gate no longer catches in a manual phase.</div></div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card"><div class="ct-sm">Worth saying out loud</div><div class="ct">Tiered, not strict splitting</div><div class="csub" style="margin-bottom:0">A DB change can break the UI, so "only DB tests for a DB change" misses things. The smoke pack and nightly regression are the backstop that makes selective PR-stage testing safe.</div></div>
+    <div class="card"><div class="ct-sm">First-class enemy</div><div class="ct">Flakiness</div><div class="csub" style="margin-bottom:0">Flaky tests wear down trust until people bypass the gate. Tracked as a headline metric and cleared as it comes up — including a "run twice to rule out a transient" guard.</div></div>
+    <div class="card"><div class="ct-sm">The unlock</div><div class="ct">Feature flags: deploy ≠ release</div><div class="csub" style="margin-bottom:0">Separating "shipping code" from "showing users" is what makes continuous deploy safe — a bad change hits 1% via canary, not everyone.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">Web and native mobile — same strategy, different drivers</div>
+    <div class="csub">The tiered model is the same for web or native. What changes is the layer that drives the UI — and a few things that genuinely make mobile harder.</div>
+    <div class="g3">
+      <div class="acol now" style="padding:18px"><div class="acol-tt" style="color:var(--teal)">Web</div><div class="arow" style="border:0;padding:6px 0 0">Playwright / Cypress drive the browser; element-finding leans on the DOM &amp; accessibility tree. Fast, near-free headless in CI.</div></div>
+      <div class="acol now" style="padding:18px"><div class="acol-tt" style="color:var(--teal)">Native Mobile</div><div class="arow" style="border:0;padding:6px 0 0">Appium (cross-platform), or native Espresso (Android) / XCUITest (iOS), or Maestro for simpler flows. Same locator idea — but no DOM; you work against the view hierarchy.</div></div>
+      <div class="acol partial" style="padding:18px"><div class="acol-tt">What's Harder</div><div class="arow" style="border:0;padding:6px 0 0">No DOM means flakier element-finding, so vision models matter more. You need emulators / device farms (heavier, costlier than headless web). And iOS ≠ Android — rarely truly write-once.</div></div>
+    </div>
+    <div class="callout" style="margin-top:14px">The <b>brain</b> of an automation framework — what to test, how to triage, how to learn from failures — is target-agnostic. The driver and the element-finding strategy are what you swap.</div>
+  </div>
+
+  <div class="card" style="border-color:var(--teal-bd)">
+    <div class="ct" style="color:var(--teal)">↳ I've actually built this, not just described it</div>
+    <div class="csub" style="margin-bottom:0">The MCP server in <b style="color:var(--text)">Already Built</b> does AI-driven test generation, change-aware POM building, and a self-improving fix loop against a live site. It's the working prototype behind this strategy — and an honest look at where agent-driven generation is fast and where it's still slow and expensive.</div>
+  </div>
+</div>
+
+<!-- ══ TAB 4: AUTONOMY ══ -->
+<div class="tab" id="tab-autonomy">
+  <div class="sh">
+    <h2>The autonomy map — what AI can do, and what it can't yet</h2>
+    <p>A 90%-AI-automated QA function is a goal worth aiming at. But "not yet" splits into two kinds: <b style="color:var(--text)">capability-limited</b> (gets better as models improve) and <b style="color:var(--text)">accountability-limited</b> (better models won't fix it, because the blocker is human responsibility, not skill).</p>
+  </div>
+
+  <div class="g3">
+    <div class="acol now">
+      <div class="acol-tt">Runs Today</div>
+      <div class="acol-sub">machines should own this</div>
+      <div class="arow"><span class="aic ic-g">✓</span><span><b>Running regression</b> — the predictable core.</span></div>
+      <div class="arow"><span class="aic ic-g">✓</span><span><b>Generating tests from clear specs</b> — POMs, happy paths. Built it.</span></div>
+      <div class="arow"><span class="aic ic-g">✓</span><span><b>Triage assist</b> — clustering, dedupe, code-bug vs app-bug (human checks the calls).</span></div>
+      <div class="arow"><span class="aic ic-g">✓</span><span><b>Risk-tiered PRD analysis</b> — spec → prioritised suggested cases. Built it.</span></div>
+      <div class="arow"><span class="aic ic-g">✓</span><span><b>Visual-regression diffing</b> — generic pixel/layout changes.</span></div>
+    </div>
+    <div class="acol partial">
+      <div class="acol-tt">Partial · Capability-Limited</div>
+      <div class="acol-sub">improves as models improve</div>
+      <div class="arow"><span class="aic ic-a">~</span><span><b>Self-healing suites</b> — fine for moved selectors; can't tell "moved" from "shouldn't exist", so it can heal a test green over a real bug. Use with human approval.</span></div>
+      <div class="arow"><span class="aic ic-a">~</span><span><b>Agent-driven exploratory</b> — plausible paths, but it lacks the <i>why</i> behind a user journey. Augments, doesn't replace.</span></div>
+      <div class="arow"><span class="aic ic-a">~</span><span><b>AI-assisted security</b> — suggesting attack surface &amp; cases for known classes (BOLA/IDOR/JWT) under human control.</span></div>
+      <div class="arow"><span class="aic ic-a">~</span><span><b>Domain-aware visual QA</b> — "is this high-stakes data shown correctly &amp; safely" needs domain knowledge a pixel-diff lacks.</span></div>
+    </div>
+    <div class="acol human">
+      <div class="acol-tt">Human · Accountability-Limited</div>
+      <div class="acol-sub">better models won't change these</div>
+      <div class="arow"><span class="aic ic-r">✗</span><span><b>Regulatory sign-off</b> — you can't hand legal liability to an agent. It can prep the evidence; a human (and legal) signs.</span></div>
+      <div class="arow"><span class="aic ic-r">✗</span><span><b>Autonomous pen-testing</b> — an agent running exploits unsupervised is a blast-radius and authority problem, not just skill.</span></div>
+      <div class="arow"><span class="aic ic-r">✗</span><span><b>Acceptance criteria from vague specs</b> — garbage in, garbage out. AI drafts &amp; flags; the business decides intent.</span></div>
+      <div class="arow"><span class="aic ic-r">✗</span><span><b>"Is this a good experience?"</b> — UX judgement and real-world workflow checks.</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:var(--purple-bd)">
+    <div class="ct">The bottom line</div>
+    <div class="csub" style="margin-bottom:0">90% automated means <b style="color:var(--text)">90% of regression running without a human kicking it off</b>, with the other 10% being the judgement-heavy work that shouldn't be automated. AI-first, but realistic about where judgement matters. I've hit the limits myself building the MCP server: it wrote wrong assertions off a wrong assumption I'd given it, and spent API budget chasing a "fix" that hadn't held. That's the gap between <i>generating</i> and <i>verifying</i> — useful to have felt firsthand.</div>
+  </div>
+</div>
+
+<!-- ══ TAB 5: JURISDICTION ══ -->
+<div class="tab" id="tab-jx">
+  <div class="sh">
+    <h2>Jurisdiction &amp; compliance — one product, several rulebooks</h2>
+    <p>Every market adds more to test — language, currency, tax, regulation, date formats. It's also a clear argument against fully automating everything: getting regulation right per market is where human and legal judgement have to stay.</p>
+  </div>
+
+  <div class="card">
+    <div class="ct-sm">Where attention concentrates (illustrative)</div>
+    <table>
+      <thead><tr><th>Concern</th><th>UK</th><th>Germany</th><th>US</th><th>Other</th><th>+ new market</th></tr></thead>
+      <tbody>
+        <tr><td class="jx">Data protection</td><td><span class="ok">UK GDPR</span></td><td><span class="ok">EU GDPR</span></td><td><span class="part">state patchwork</span></td><td><span class="part">local law</span></td><td><span class="no">assess each</span></td></tr>
+        <tr><td class="jx">Invoicing / tax</td><td><span class="part">VAT rules</span></td><td><span class="part">local numbering</span></td><td><span class="part">sales tax</span></td><td><span class="part">GST etc.</span></td><td><span class="no">per-market</span></td></tr>
+        <tr><td class="jx">Regulated / domain rules</td><td><span class="part">sector rules</span></td><td><span class="part">sector rules</span></td><td><span class="no">varies</span></td><td><span class="no">varies</span></td><td><span class="no">legal review</span></td></tr>
+        <tr><td class="jx">Localization</td><td><span class="ok">en</span></td><td><span class="part">de — long strings</span></td><td><span class="ok">en</span></td><td><span class="part">varies</span></td><td><span class="no">translation QA</span></td></tr>
+        <tr><td class="jx">Currency / format</td><td><span class="part">£ · DD/MM</span></td><td><span class="part">€ · DD.MM</span></td><td><span class="part">$ · MM/DD</span></td><td><span class="part">varies</span></td><td><span class="no">verify</span></td></tr>
+      </tbody>
+    </table>
+    <div class="illus" style="margin-top:12px">◆ <span class="ok">green</span> clear path · <span class="part">amber</span> needs care / sign-off · <span class="no">grey</span> open / per-market — illustrative, not an audit</div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">How I'd cover specialist &amp; sign-off work</div>
+      <div class="frows">
+        <div class="frow"><b style="color:var(--text)">Own</b> the strategy, framework, day-to-day, and user-facing compliance checks against clear requirements.</div>
+        <div class="frow"><b style="color:var(--text)">Bring in specialists</b> for one-off deep audits — a security pen-test before a regulated launch, a performance audit before scaling. Cheaper and better than a generalist faking it.</div>
+        <div class="frow"><b style="color:var(--text)">Legal signs off</b> on regulatory releases. QA prepares the evidence; QA never signs.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Why it's a QA concern, not just legal's</div>
+      <div class="callout">Localization bugs (untranslated strings, layout that breaks on long German text) are real and shippable. A wrong-format or wrong-language <b>time or amount</b> on a screen can cause a real mistake — a missed appointment, a wrong charge — not a cosmetic one. So locale correctness sits inside QA, with legal owning the sign-off.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB 6: ALREADY BUILT ══ -->
+<div class="tab" id="tab-practice">
+  <div class="sh">
+    <h2>Already in practice</h2>
+    <p>Everything in the other tabs comes back to one of three things: work I've <b style="color:var(--text)">done</b>, a tool I've <b style="color:var(--text)">built</b>, or a limit I know because I've <b style="color:var(--text)">hit it</b>. This is where I back that up.</p>
+  </div>
+
+  <div class="g2">
+    <div class="ev-card exp">
+      <div class="ev-tag">Experience · Day One</div>
+      <div class="ev-tt">Playwright / TypeScript + CI</div>
+      <div class="ev-desc">End-to-end suites wired into CI (GitHub Actions), with a live portfolio. The backbone of the automation strategy. Built to be maintainable by engineers who don't specialise in QA.</div>
+      <div class="etags"><span class="etag">Playwright</span><span class="etag">TypeScript</span><span class="etag">GitHub Actions</span><span class="etag">CI/CD</span></div>
+    </div>
+    <div class="ev-card exp">
+      <div class="ev-tag">Experience · Day One</div>
+      <div class="ev-tt">API &amp; Security Testing</div>
+      <div class="ev-desc">Contract and behaviour testing of APIs, including data-driven and chained requests. BOLA/IDOR, JWT handling and token chaining — applied in QA contexts, not autonomous pen-testing. Behind the "AI-assisted, human-controlled" security stance in the Autonomy Map.</div>
+      <div class="etags"><span class="etag">Postman</span><span class="etag">JavaScript</span><span class="etag">BOLA / IDOR</span><span class="etag">JWT</span><span class="etag">Security QA</span></div>
+    </div>
+  </div>
+
+  <div class="ev-card exp">
+    <div class="ev-tag">Experience · Day One</div>
+    <div class="ev-tt">Regulatory &amp; compliance QA</div>
+    <div class="ev-desc">Checking user-facing requirements against clear regulatory specs and preparing compliance documentation, in a regulated (iGaming) environment — UI correctness and documentation, not RNG/math-model validation (that sat with dedicated teams). The transferable part: "it works" isn't the bar; "it works, it's compliant, and it's evidenced" is.</div>
+    <div class="etags"><span class="etag">Compliance QA</span><span class="etag">Regulated env</span><span class="etag">Documentation</span></div>
+  </div>
+
+  <div class="ev-card built">
+    <div class="ev-tag">Built · 4-day prototype</div>
+    <div class="ev-tt">MCP test-generation server — an AI agent I used to build AI-driven QA</div>
+    <div class="ev-desc"><b style="color:var(--text)">Straight up:</b> a 4-day working prototype, built almost entirely by directing Claude Code — I wrote very little by hand, which was the point. What it shows is direction and QA judgement (architecture, what to build, catching bad output), not typing.</div>
+    <div class="frows" style="margin-bottom:14px">
+      <div class="frow"><b style="color:var(--text)">MCP server, 9 tools + 10 CLI commands</b> — the proper pattern, not a one-off script.</div>
+      <div class="frow"><b style="color:var(--text)">Dual-model cost routing</b> — local Ollama for mechanical POM work (free), Claude for reasoning.</div>
+      <div class="frow"><b style="color:var(--text)">Code-bug vs app-bug classifier</b> — won't "fix" a test by forcing it green over a real bug; flags it instead. The guardrail against dangerous self-healing.</div>
+      <div class="frow"><b style="color:var(--text)">Self-improving rule loop</b> — lessons from each fix feed back into the prompt (it can learn the wrong lesson — see below).</div>
+      <div class="frow"><b style="color:var(--text)">Risk-tiered PRD analysis</b> — reads a PRD, ranks by risk, suggests test &amp; edge cases. Only suggests for now; a human reviews before anything feeds the test builder.</div>
+    </div>
+    <div class="etags"><span class="etag">Claude Code</span><span class="etag">MCP</span><span class="etag">Playwright</span><span class="etag">TypeScript</span><span class="etag">Ollama</span><span class="etag">VS Code</span></div>
+  </div>
+
+  <div class="ev-card limit">
+    <div class="ev-tag">Honestly assessed · open bugs &amp; limits</div>
+    <div class="ev-tt">Where the MCP build is still rough</div>
+    <div class="ev-desc" style="margin-bottom:10px">Listing these is the evidence behind the Autonomy Map — I know the limits because I hit them.</div>
+    <div class="blist">
+      <div class="bcard"><div class="bhead"><span class="bt">Generator encoded a wrong assumption I gave it</span><span class="bx b-high">INSTRUCTION GAP</span></div><div class="bd">A practice API always returns 200/201 with the real status in the JSON body. I didn't tell the generator, so it asserted on HTTP status instead of parsing the body. Garbage in, garbage out, in practice.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">False "fixed" verdicts burned API budget</span><span class="bx b-high">VERIFICATION GAP</span></div><div class="bd">The fix loop sometimes claimed a fix that hadn't held — costly to discover. The single re-run guard isn't as solid as a "run twice to rule out a transient" check. Known improvement.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">The learning loop learned some wrong rules</span><span class="bx b-high">HAD TO REVERSE</span></div><div class="bd">It picked up rules that were actually wrong and I had to reverse them. The mechanism works; what's worth keeping needs a guard.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">Login test used a non-existent account</span><span class="bx b-med">LOCAL LLM</span></div><div class="bd">Instead of creating an account it tried to log in with one that doesn't exist — the local LLM hallucinated it.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">Some failed tests not written to disk / tracker</span><span class="bx b-low">INVESTIGATING</span></div><div class="bd">Not everything is saved or registered correctly — could be the local LLM or the orchestration. Needs more time and budget to pin down.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB 7: ROADMAP ══ -->
+<div class="tab" id="tab-roadmap">
+  <div class="sh">
+    <h2>Roadmap — a rough sketch, not a finished plan</h2>
+    <p>A continuous-deploy, no-sprints, continuous-A/B setup is a place you get to by building the infrastructure, not by announcing it. The order is the point — each rung depends on the one below. The pace depends on the codebase and team; the sequence doesn't.</p>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">The maturity ladder</div>
+      <div class="tl">
+        <div class="tli"><div class="tldot" style="background:var(--text3)"></div><div class="tl-lbl" style="color:var(--text3)">Common Starting Point</div><div class="tl-tt">Sprint-gated QA</div><div class="tl-d">A typical 2-week sprint with QA bunched near the end — testing the build once it's "done", or the work spilling into the next sprint. QA acts as a gate at the tail, so a bug found late either slips the release or competes with the next sprint's work. Feedback to developers is days old by the time it lands.</div></div>
+        <div class="tli"><div class="tldot" style="background:var(--teal)"></div><div class="tl-lbl" style="color:var(--teal)">Step 1</div><div class="tl-tt">Shift left</div><div class="tl-d">QA joins refinement / 3-amigos before a ticket is built — acceptance-criteria and "what if" questions while they're cheap. "Done" includes tests. Test against feature branches as work lands, not a sprint-old snapshot. Delegatable to other QAs/engineers once set up.</div></div>
+        <div class="tli"><div class="tldot" style="background:var(--teal)"></div><div class="tl-lbl" style="color:var(--teal)">Step 2</div><div class="tl-tt">Automation you can trust</div><div class="tl-d">The tiered suite gets fast and flake-free enough to trust as a gate. You can't deploy continuously if you don't trust the gate.</div></div>
+        <div class="tli"><div class="tldot" style="background:var(--purple)"></div><div class="tl-lbl" style="color:var(--purple)">Step 3</div><div class="tl-tt">Feature flags + observability</div><div class="tl-d">Deploy stops meaning release. Solid production monitoring — crash reporting and product analytics (e.g. Sentry / PostHog) — so we catch fast in production what we no longer catch in a manual phase. The shift right.</div></div>
+        <div class="tli"><div class="tldot" style="background:var(--purple)"></div><div class="tl-lbl" style="color:var(--purple)">Step 4</div><div class="tl-tt">Gradual rollout</div><div class="tl-d">Canary and %-based releases, continuous A/B. A bad change reaches 1% of users, not all of them. By now the manual middle phase is gone.</div></div>
+        <div class="tli"><div class="tldot" style="background:var(--green)"></div><div class="tl-lbl" style="color:var(--green)">Arrives At</div><div class="tl-tt">Continuous deploy</div><div class="tl-d">Trunk-based, no sprints, continuous deploy behind flags.</div></div>
+      </div>
+    </div>
+    <div class="card" style="align-self:start">
+      <div class="ct">The point most people miss</div>
+      <div class="callout" style="font-style:normal"><b>Continuous deploy doesn't mean less QA.</b> It means QA moves left into the pipeline and right into production — and the bottleneck in the middle disappears. The function doesn't shrink, it relocates.</div>
+      <div class="ct" style="margin-top:22px">If asked "how long?"</div>
+      <div class="csub" style="margin-bottom:0">I won't put months on it without knowing the codebase and team. But the <b style="color:var(--text)">order is non-negotiable</b> — trustworthy automation has to come before you pull the human gate, or you're deploying continuously on a suite nobody trusts.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="foot">Bogdan Dumitru &nbsp;·&nbsp; QA &amp; Test Automation &nbsp;·&nbsp; Illustrative target-state figures, not measured data &nbsp;·&nbsp; Bug classes are patterns drawn from real testing experience</div>
+
+<script>
+function go(id, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  el.classList.add('on');
+  const nav=document.querySelector('.nav');
+  if(nav.getBoundingClientRect().top<60){window.scrollTo({top:0,behavior:'smooth'});}
+  setTimeout(animateBars,40);
+}
+function animateBars(){
+  document.querySelectorAll('.tab.on .mbar-f, .tab.on .pf').forEach(b=>{
+    b.style.width=(b.dataset.w||0)+'%';
+  });
+}
+function animateCounters(){
+  document.querySelectorAll('.tab.on .ctr').forEach(el=>{
+    const t=parseFloat(el.dataset.t); const dur=1300; const s=performance.now();
+    (function tick(now){
+      const p=Math.min((now-s)/dur,1); const e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(t*e);
+      if(p<1) requestAnimationFrame(tick);
+    })(performance.now());
+  });
+}
+window.addEventListener('load',()=>{ animateCounters(); setTimeout(animateBars,200); });
+</script>
+</body>
+</html>
