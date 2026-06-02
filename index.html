@@ -235,7 +235,7 @@ td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
     </div>
     <div class="mc">
       <div class="ml">Mean Time To Detect</div>
-      <div class="mv" style="color:var(--blue)"><span class="ctr" data-t="6">0</span><span class="u">h</span></div>
+      <div class="mv" style="color:var(--blue)">~<span class="ctr" data-t="6">0</span><span class="u">h</span></div>
       <div class="ms">→ target &lt;30m · shorten</div>
       <div class="mbar"><div class="mbar-f" style="background:var(--blue)" data-w="15"></div></div>
     </div>
@@ -243,7 +243,7 @@ td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
   <div class="g4">
     <div class="mc">
       <div class="ml">Mean Time To Resolve</div>
-      <div class="mv" style="color:var(--blue)"><span class="ctr" data-t="2">0</span><span class="u">d</span></div>
+      <div class="mv" style="color:var(--blue)">~<span class="ctr" data-t="2">0</span><span class="u">d</span></div>
       <div class="ms">→ target &lt;1d · shorten</div>
       <div class="mbar"><div class="mbar-f" style="background:var(--blue)" data-w="45"></div></div>
     </div>
@@ -298,16 +298,16 @@ td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
       <div class="ct">The issue pipeline</div>
       <div class="csub">From signal to resolution — and where each tool sits.</div>
       <div class="flow" style="margin-bottom:12px">
-        <div class="fstep"><span class="fmono">crashes</span>Crash reporting (e.g. Sentry)</div>
+        <div class="fstep"><span class="fmono">crashes</span>Sentry</div>
         <span class="farr">+</span>
-        <div class="fstep"><span class="fmono">rage-clicks, drop-off</span>Product analytics (e.g. PostHog)</div>
+        <div class="fstep"><span class="fmono">rage-clicks, drop-off</span>PostHog</div>
         <span class="farr">+</span>
-        <div class="fstep"><span class="fmono">support + reviews</span>Support tools (e.g. Intercom) / stores</div>
+        <div class="fstep"><span class="fmono">support + reviews</span>Intercom / stores</div>
       </div>
       <div class="flow">
         <span class="farr">↳</span>
         <div class="fstep">Triage &amp; dedupe</div><span class="farr">→</span>
-        <div class="fstep"><span class="fmono">severity + owner</span>Issue tracking (e.g. Jira / Linear)</div><span class="farr">→</span>
+        <div class="fstep"><span class="fmono">severity + owner</span>Linear</div><span class="farr">→</span>
         <div class="fstep">Human or automation</div><span class="farr">→</span>
         <div class="fstep">Fix + regression test</div>
       </div>
@@ -410,7 +410,7 @@ td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
 
   <div class="card" style="border-color:var(--teal-bd)">
     <div class="ct" style="color:var(--teal)">↳ I've actually built this, not just described it</div>
-    <div class="csub" style="margin-bottom:0">The MCP server in <b style="color:var(--text)">Already Built</b> does AI-driven test generation, change-aware POM building, and a self-improving fix loop against a live site. It's the working prototype behind this strategy — and an honest look at where agent-driven generation is fast and where it's still slow and expensive.</div>
+    <div class="csub" style="margin-bottom:0">The MCP server in <b style="color:var(--text)">Already Built</b> does AI-driven test generation, site-audit-led POM building, five-verdict failure diagnosis and coverage-gap analysis against a live site. It's the working platform behind this strategy — and an honest look at where agent-driven generation is fast and where it still needs a human.</div>
   </div>
 </div>
 
@@ -523,29 +523,43 @@ td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
   </div>
 
   <div class="ev-card built">
-    <div class="ev-tag">Built · 4-day prototype</div>
-    <div class="ev-tt">MCP test-generation server — an AI agent I used to build AI-driven QA</div>
-    <div class="ev-desc"><b style="color:var(--text)">Straight up:</b> a 4-day working prototype, built almost entirely by directing Claude Code — I wrote very little by hand, which was the point. What it shows is direction and QA judgement (architecture, what to build, catching bad output), not typing.</div>
+    <div class="ev-tag">Built · actively developed</div>
+    <div class="ev-tt">AI-powered QA automation platform (MCP server)</div>
+    <div class="ev-desc">An MCP server that orchestrates Claude and a local LLM to automate the full QA lifecycle against a live site — PRD analysis, test generation, failure diagnosis and coverage-gap detection — driving Playwright tests in TypeScript. I directed the design and architecture and made the QA judgement calls throughout; the AI-first build approach is the point, not a shortcut.</div>
     <div class="frows" style="margin-bottom:14px">
-      <div class="frow"><b style="color:var(--text)">MCP server, 9 tools + 10 CLI commands</b> — the proper pattern, not a one-off script.</div>
-      <div class="frow"><b style="color:var(--text)">Dual-model cost routing</b> — local Ollama for mechanical POM work (free), Claude for reasoning.</div>
-      <div class="frow"><b style="color:var(--text)">Code-bug vs app-bug classifier</b> — won't "fix" a test by forcing it green over a real bug; flags it instead. The guardrail against dangerous self-healing.</div>
-      <div class="frow"><b style="color:var(--text)">Self-improving rule loop</b> — lessons from each fix feed back into the prompt (it can learn the wrong lesson — see below).</div>
-      <div class="frow"><b style="color:var(--text)">Risk-tiered PRD analysis</b> — reads a PRD, ranks by risk, suggests test &amp; edge cases. Only suggests for now; a human reviews before anything feeds the test builder.</div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">10 MCP tools + 12 CLI commands</b> — full lifecycle: PRD analysis, POM generation, test generation with live DOM inspection, failure diagnosis, coverage-gap analysis, auth-fixture setup, network mocking and automatic test-registry maintenance.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Dual-model routing</b> — a local LLM (qwen2.5-coder via Ollama) handles repetitive generation in parallel while Claude does the reasoning-heavy work, with automatic fallback when the local model is unavailable.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Five-verdict failure classification</b> — infrastructure outage, timing flakiness, code bug, app bug, unclear — each triggering a different response, with no Claude call fired on transient failures. The guardrail against "self-healing" a test green over a real bug.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Site-audit tool</b> — crawls a target URL and recommends the right POM hierarchy before any code is generated, heading off the locator-duplication that plagues most auto-generated suites.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Coverage-gap analysis</b> — single spec, folder or full suite, persisted to a backlog and auto-closed as new tests land.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Config-driven and portable</b> — site-specific content lives in one config file, so the platform forks onto any web project. This is the skeleton for spinning up a new MCP QA setup quickly.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Risk-tiered PRD analysis</b> — reads a PRD, ranks features by risk, suggests test &amp; edge cases. Suggests only; a human reviews before anything feeds the test builder.</span></div>
     </div>
-    <div class="etags"><span class="etag">Claude Code</span><span class="etag">MCP</span><span class="etag">Playwright</span><span class="etag">TypeScript</span><span class="etag">Ollama</span><span class="etag">VS Code</span></div>
+    <div class="etags"><span class="etag">MCP</span><span class="etag">Claude API</span><span class="etag">Ollama / qwen2.5-coder</span><span class="etag">Playwright</span><span class="etag">TypeScript</span><span class="etag">Node.js</span><span class="etag">Dual-model routing</span></div>
   </div>
 
   <div class="ev-card limit">
-    <div class="ev-tag">Honestly assessed · open bugs &amp; limits</div>
-    <div class="ev-tt">Where the MCP build is still rough</div>
-    <div class="ev-desc" style="margin-bottom:10px">Listing these is the evidence behind the Autonomy Map — I know the limits because I hit them.</div>
+    <div class="ev-tag">Honestly assessed · what building it taught me</div>
+    <div class="ev-tt">Where AI's limits are — learned firsthand</div>
+    <div class="ev-desc" style="margin-bottom:10px">These lessons are the evidence behind the Autonomy Map. I know where agentic QA breaks because I hit each of these and engineered around it.</div>
     <div class="blist">
-      <div class="bcard"><div class="bhead"><span class="bt">Generator encoded a wrong assumption I gave it</span><span class="bx b-high">INSTRUCTION GAP</span></div><div class="bd">A practice API always returns 200/201 with the real status in the JSON body. I didn't tell the generator, so it asserted on HTTP status instead of parsing the body. Garbage in, garbage out, in practice.</div></div>
-      <div class="bcard"><div class="bhead"><span class="bt">False "fixed" verdicts burned API budget</span><span class="bx b-high">VERIFICATION GAP</span></div><div class="bd">The fix loop sometimes claimed a fix that hadn't held — costly to discover. The single re-run guard isn't as solid as a "run twice to rule out a transient" check. Known improvement.</div></div>
-      <div class="bcard"><div class="bhead"><span class="bt">The learning loop learned some wrong rules</span><span class="bx b-high">HAD TO REVERSE</span></div><div class="bd">It picked up rules that were actually wrong and I had to reverse them. The mechanism works; what's worth keeping needs a guard.</div></div>
-      <div class="bcard"><div class="bhead"><span class="bt">Login test used a non-existent account</span><span class="bx b-med">LOCAL LLM</span></div><div class="bd">Instead of creating an account it tried to log in with one that doesn't exist — the local LLM hallucinated it.</div></div>
-      <div class="bcard"><div class="bhead"><span class="bt">Some failed tests not written to disk / tracker</span><span class="bx b-low">INVESTIGATING</span></div><div class="bd">Not everything is saved or registered correctly — could be the local LLM or the orchestration. Needs more time and budget to pin down.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">Agents faithfully encode a wrong assumption you give them</span><span class="bx b-med">GARBAGE IN, GARBAGE OUT</span></div><div class="bd">Early on the generator asserted on HTTP status for an API that always returns 200/201 with the real status in the body — because that's what I'd implied. The model didn't question it. The fix was better grounding in the prompt; the lesson is that vague input produces confidently wrong output.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">Verifying a fix is harder than generating one</span><span class="bx b-med">THE REAL COST</span></div><div class="bd">A naive fix loop will claim success that hasn't held, and you pay (in tokens and trust) to find out. This drove the five-verdict classifier and the "don't fire the expensive model on a transient failure" rule — verification, not generation, is where the engineering is.</div></div>
+      <div class="bcard"><div class="bhead"><span class="bt">A self-improving loop can learn the wrong lesson</span><span class="bx b-med">NEEDS A GUARD</span></div><div class="bd">Feeding fixes back into the prompt works — until it adopts a rule that's actually wrong. The mechanism is sound; what it keeps needs a human-checkable guard, which is exactly why nothing auto-flows into the suite without review.</div></div>
+    </div>
+  </div>
+
+  <div class="ev-card exp" style="--blue:var(--purple)">
+    <div class="ev-tag" style="color:var(--purple)">Where it's heading · planned</div>
+    <div class="ev-tt">What I'm building next</div>
+    <div class="ev-desc" style="margin-bottom:10px">Active roadmap — none of these are started yet, listed as direction, not done work.</div>
+    <div class="frows">
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Native mobile extension</b> — swap the Playwright driver for Appium / Maestro to take the same architecture to iOS and Android, leaning on vision models where there's no DOM.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Accessibility checks</b> — fold automated a11y auditing into the generation and review loop.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Visual regression in the MCP server</b> — bring the baseline-screenshot approach from my Playwright suite into the platform itself.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Performance assertions</b> — add timing/budget checks alongside functional tests.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">Multi-environment support</b> — run the same suites cleanly across preview, staging and prod.</span></div>
+      <div class="frow"><span class="ftext"><b style="color:var(--text)">A second MCP server for AI evaluation</b> — testing the behaviour of AI features themselves (chatbots, transcripts): grading outputs, catching regressions in model behaviour, the kind of evaluation AI-heavy products increasingly need.</span></div>
     </div>
   </div>
 </div>
@@ -564,7 +578,7 @@ td .ok{color:var(--green)}td .part{color:var(--amber)}td .no{color:var(--text3)}
         <div class="tli"><div class="tldot" style="background:var(--text3)"></div><div class="tl-lbl" style="color:var(--text3)">Common Starting Point</div><div class="tl-tt">Sprint-gated QA</div><div class="tl-d">A typical 2-week sprint with QA bunched near the end — testing the build once it's "done", or the work spilling into the next sprint. QA acts as a gate at the tail, so a bug found late either slips the release or competes with the next sprint's work. Feedback to developers is days old by the time it lands.</div></div>
         <div class="tli"><div class="tldot" style="background:var(--teal)"></div><div class="tl-lbl" style="color:var(--teal)">Step 1</div><div class="tl-tt">Shift left</div><div class="tl-d">QA joins refinement / 3-amigos before a ticket is built — acceptance-criteria and "what if" questions while they're cheap. "Done" includes tests. Test against feature branches as work lands, not a sprint-old snapshot. Delegatable to other QAs/engineers once set up.</div></div>
         <div class="tli"><div class="tldot" style="background:var(--teal)"></div><div class="tl-lbl" style="color:var(--teal)">Step 2</div><div class="tl-tt">Automation you can trust</div><div class="tl-d">The tiered suite gets fast and flake-free enough to trust as a gate. You can't deploy continuously if you don't trust the gate.</div></div>
-        <div class="tli"><div class="tldot" style="background:var(--purple)"></div><div class="tl-lbl" style="color:var(--purple)">Step 3</div><div class="tl-tt">Feature flags + observability</div><div class="tl-d">Deploy stops meaning release. Solid production monitoring — crash reporting and product analytics (e.g. Sentry / PostHog) — so we catch fast in production what we no longer catch in a manual phase. The shift right.</div></div>
+        <div class="tli"><div class="tldot" style="background:var(--purple)"></div><div class="tl-lbl" style="color:var(--purple)">Step 3</div><div class="tl-tt">Feature flags + observability</div><div class="tl-d">Deploy stops meaning release. Solid Sentry/PostHog monitoring so we catch fast in production what we no longer catch in a manual phase. The shift right.</div></div>
         <div class="tli"><div class="tldot" style="background:var(--purple)"></div><div class="tl-lbl" style="color:var(--purple)">Step 4</div><div class="tl-tt">Gradual rollout</div><div class="tl-d">Canary and %-based releases, continuous A/B. A bad change reaches 1% of users, not all of them. By now the manual middle phase is gone.</div></div>
         <div class="tli"><div class="tldot" style="background:var(--green)"></div><div class="tl-lbl" style="color:var(--green)">Arrives At</div><div class="tl-tt">Continuous deploy</div><div class="tl-d">Trunk-based, no sprints, continuous deploy behind flags.</div></div>
       </div>
